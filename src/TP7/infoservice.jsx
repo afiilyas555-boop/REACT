@@ -1,65 +1,36 @@
 // ---------
 
 import { useState } from "react";
-import {services,personnels} from "data.jsx" ;
+// import {services,personnels} from "/data.jsx" ;
 
-export function InfoService(){
+import {services,personnels} from "./data.jsx" ;
+export function InfoService(props){
+
+    const variable = services.find(x=>x.numero == prop.ser) ;
     const[ser,set_ser] = useState("");
-    const variable = services.find(x=>x.nemuro == ser) ;
 
-
-    return <div>
+    return (
+    <div>
         service : <select onChange={(e)=>set_ser(e.target.value)}>
-            {services.map(x=>{<option value={x.nemuro}>{x.titre}</option>})}
-
-            nemuro : {variable.nemuro} ;
+            {services.map(x=>{<option value={x.numero}>{x.titre}</option>})}
+         </select>
+      <div>
+        
+         numero : {variable.numero} ;
             titre : {variable.titre} ;
             description : {variable.description} ;
-            numberPersonnaels : {personnels.filter(y=>y.service_Id == variable.nemuro ).length} 
-        </select>
+            numberPersonnaels : {personnels.filter(y=>y.service_Id == variable.numero ).length} ;
+      
+      </div>
+      
     </div>
+)
 }
 
 
 
 
 
-// // code ch
-// import { useState } from "react";
-// import { services, personnels } from "./data.jsx";
 
-// export function InfoService() {
 
-//     const [ser, set_ser] = useState("");
 
-//     const variable = services.find(x => x.numero == ser);
-
-//     return (
-//         <div>
-//             Service :
-//             <select onChange={(e) => set_ser(e.target.value)}>
-//                 <option value="">Choisir un service</option>
-
-//                 {services.map(x => (
-//                     <option value={x.numero}>
-//                         {x.titre}
-//                     </option>
-//                 ))}
-//             </select>
-
-//             {variable && (
-//                 <div>
-//                     Numero : <p>{variable.numero}</p>
-//                     <p>Titre : {variable.titre}</p>
-//                     <p>Description : {variable.description}</p>
-
-//                     <p>
-//                         Nombre de personnels : {
-//                             personnels.filter(y => y.service_Id == variable.numero).length
-//                         }
-//                     </p>
-//                 </div>
-//             )}
-//         </div>
-//     );
-// }
