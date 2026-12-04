@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
-import Compteur from "./compteur.jsx";
+import JeuDe from "./jeuDE.jsx";
 
 createRoot(document.getElementById("root")).render(
-    <Compteur />
+    <JeuDe />
 );
