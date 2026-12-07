@@ -8,19 +8,19 @@
 
 
 
+// // redux
+// import React from "react";
+// import ReactDOM from "react-dom/client";
+// import { Provider } from "react-redux"
 
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { Provider } from "react-redux"
+// import store from "./TP7/redux/store";
+// import { App } from "./TP7/redux/app";
 
-import store from "./TP7/redux/store";
-import { App } from "./TP7/redux/app";
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-    <Provider store={store}>
-        <App />
-    </Provider>
-);
+// ReactDOM.createRoot(document.getElementById("root")).render(
+//     <Provider store={store}>
+//         <App />
+//     </Provider>
+// );
 
 
 
@@ -57,3 +57,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
 
 
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./my-portfolio/App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
