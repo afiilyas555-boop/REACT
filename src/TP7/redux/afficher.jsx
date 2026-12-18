@@ -1,5 +1,8 @@
 import { useSelector } from "react-redux";
 
+
+
+
  function Afficher(){
     const list = useSelector(state => state.list_produit);
     return (
